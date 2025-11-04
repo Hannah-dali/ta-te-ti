@@ -1,0 +1,156 @@
+:root{
+    /* Paleta global de colores usada en el CSS (nombres intuitivos) */
+    --color-background: rgb(0, 0, 0);
+    --color-title: #1804b2;
+    --color-title-shadow: #00a6ff;
+
+    --color-cell-border: #0d016d;
+    --color-cell-shadow: #00a6ff;
+    --color-cell-bg: rgba(255,255,255,0.03);
+    --color-cell-hover: rgba(30,144,255,0.6);
+    --color-cell-text: #ffffff;
+
+    --color-winner-glow-soft: rgba(30,144,255,0.12);
+    --color-winner-glow-strong: rgba(30,144,255,0.6);
+    --color-winner-border: rgba(30,144,255,0.6);
+    --color-winner-bg: rgba(30,144,255,0.06);
+
+    --color-winner-x-glow-soft: rgba(29,1,244,0.12);
+    --color-winner-x-glow-strong: rgba(111,178,255,0.6);
+    --color-winner-x-border: rgb(30,0,255);
+
+    --color-button-glow: rgb(134, 198, 255);
+    --color-button-glow-spread: rgba(100, 180, 255, 0.45);
+    --color-button-glow-soft: rgb(204, 235, 255);
+    --color-button-bg: rgb(10, 102, 170);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    width: 100%;
+    height: auto;
+    text-align: center;
+    margin-top: 50px;
+    background: rgb(0, 0, 0);
+}
+
+h1 {
+    color: #1804b2;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 3em;
+    text-shadow: #00a6ff 2px 1px 3px;
+}   
+p {
+    color: #00a6ff;
+    font-size: 1.2em;
+}
+#tablero {
+    display: grid;
+    justify-content: center;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);  
+    }
+
+.celda {
+    border: 1px solid #0d016d;
+    font-size: 2em;
+    width: 100px;
+    height: 100px;
+    box-shadow: #00a6ff 2px 2px 4px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.03);
+    transition: transform 150ms ease, box-shadow 200ms ease, background 200ms ease;
+
+}
+.celda:hover {
+     /* hover: usar el color solicitado (rgba(30,144,255,0.6)) */
+     color: var(--color-button-bg);
+     border-color: var(--color-cell-hover);
+     background-color: var(--color-cell-hover);
+     box-shadow: 0 0 1em .25em var(--color-cell-hover),
+    0 0 4em 2em var(--color-button-glow-spread),
+    inset 0 0 .75em .25em var(--color-cell-hover);
+}
+.celda.x {
+    /* imagen de X (flor celeste) */
+    background-image: url('./img/x.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 64px 64px;
+    justify-content: center;
+    text-align: center;
+}
+.celda.o {
+    /* imagen de O (flor rosa) */
+    background-image: url('./img/o.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 64px 64px;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Estilo para casilla ganadora: resalta e ilumina como en la imagen */
+.celda.ganadora {
+    /* luz exterior suave */
+    /* luz exterior suave: usamos variables para mantener consistencia */
+    box-shadow: 0 0 0 6px var(--color-winner-glow-soft), 0 0 18px var(--color-winner-glow-strong);
+    /* borde más marcado */
+    border: 2px solid var(--color-winner-border);
+    /* fondo ligeramente iluminado (usar background-color para NO sobreescribir background-image) */
+    background-color: var(--color-winner-bg);
+    transform: translateY(-2px);
+}
+
+/* Si quieres que la iluminación combine con X u O, podemos dar variantes */
+.celda.ganadora.x { box-shadow: 0 0 0 6px rgba(29, 1, 244, 0.12), 0 0 18px rgba(111, 178, 255, 0.6); border-color: rgb(30, 0, 255); }
+.celda.ganadora.o { box-shadow: 0 0 0 6px rgba(29, 1, 244, 0.12), 0 0 18px rgba(111, 178, 255, 0.6); border-color: rgb(30, 0, 255);}
+
+button {
+ border: .25em solid var(--color-button-glow);
+ margin-top: 5rem;
+ padding: 1em 3em;
+ color: var(--color-button-glow);
+ font-size: 15px;
+ font-weight: bold;
+ background-color: var(--color-button-bg);
+ border-radius: 1em;
+ outline: none;
+ box-shadow: 0 0 1em .25em var(--color-button-glow),
+     0 0 4em 1em var(--color-button-glow-spread),
+     inset 0 0 .75em .25em var(--color-button-glow);
+ text-shadow: 0 0 .5em var(--color-button-glow);
+ position: relative;
+ transition: all 0.3s;
+}
+
+button::after {
+ pointer-events: none;
+ content: "";
+ position: absolute;
+ top: 120%;
+ left: 0;
+ height: 100%;
+ width: 100%;
+ background-color: var(--color-button-glow-spread);
+ filter: blur(2em);
+ opacity: .7;
+ transform: perspective(1.5em) rotateX(35deg) scale(1, .6);
+}
+
+button:hover {
+ color: var(--color-button-bg);
+ background-color: var(--color-button-glow);
+ box-shadow: 0 0 1em .25em var(--color-button-glow),
+    0 0 4em 2em var(--color-button-glow-spread),
+    inset 0 0 .75em .25em var(--color-button-glow);
+}
+
+button:active {
+ box-shadow: 0 0 0.6em .25em var(--color-button-glow),
+    0 0 2.5em 2em var(--color-button-glow-spread),
+    inset 0 0 .5em .25em var(--color-button-glow);
+}
